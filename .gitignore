@@ -1,0 +1,39 @@
+# Environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.DS_Store
+# Credentials and personal configuration
+.env
+.env.*
+!.env.example
+azure.json
+*.pem
+*.key
+*.p12
+*.pfx
+# Private assessment data: keep actual media and output outside the repo
+output/
+outputs/
+results/
+recordings/
+private/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mov
+*.webm
+*.flac
+*.aac
+*Assessment.json
+*Manifest.json
+*Status.json
+Transcript.json
+Transcript.txt
+# Local reports and exports
+*.pdf
+*.docx
+*.zip

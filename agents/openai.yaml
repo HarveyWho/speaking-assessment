@@ -1,0 +1,4 @@
+interface:
+  display_name: "口语评分"
+  short_description: "根据学生演讲视频与音频，结合发音、语调、流利度、逻辑和内容提供有证据的评分"
+  default_prompt: "请用 $speaking-assessment 口语评分技能，分析这段学生演讲并给出分项评分、时间戳证据和练习建议。"
