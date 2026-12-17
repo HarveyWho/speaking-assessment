@@ -1,0 +1,30 @@
+{
+  "title": "Writing Marked",
+  "pages": [
+    {
+      "title": "Writing Marked",
+      "blocks": [
+        {"type": "heading", "text": "A reading corner"},
+        {
+          "type": "correction",
+          "lines": [
+            ["Our class ", {"text": "need", "replacement": "needs"}, " a reading corner."],
+            ["It will help us choose books during breaks."]
+          ],
+          "note": "Use 'needs' with the singular subject 'our class'."
+        },
+        {"type": "heading", "text": "Writing score 33 / 50"},
+        {
+          "type": "scores",
+          "rows": [
+            {"name": "Task fulfilment", "score": 7, "weight": 10, "evidence": "The request is clear. Add where the corner could go."},
+            {"name": "Ideas and support", "score": 6, "weight": 10, "evidence": "The reason is relevant. Add an example of how the books could be shared."},
+            {"name": "Organization", "score": 7, "weight": 10, "evidence": "The reason follows the request in a clear order."},
+            {"name": "Grammar", "score": 6, "weight": 10, "evidence": "Use 'needs' after 'our class'. The second sentence is complete."},
+            {"name": "Vocabulary", "score": 7, "weight": 10, "evidence": "'Reading corner' and 'during breaks' are clear and specific."}
+          ]
+        }
+      ]
+    }
+  ]
+}

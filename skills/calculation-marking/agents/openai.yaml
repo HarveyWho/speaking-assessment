@@ -1,0 +1,4 @@
+interface:
+  display_name: "计算题批改"
+  short_description: "参考教师样例，在原页批改计算题并导出核验后的 PDF 和图片"
+  default_prompt: "用 $calculation-marking 批改这些计算题，参考提供的批改样例，在原页上用红色勾叉、圈注和简短提示订正，并导出核验后的 PDF 与单页图片。"

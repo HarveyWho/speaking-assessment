@@ -1,0 +1,4 @@
+interface:
+  display_name: "英语写作批改与评分"
+  short_description: "核对题目和适用量表，直接在学生原稿上用红笔订正，再给出分项评分和总分"
+  default_prompt: "用 $writing-assessment 在原稿上红笔订正并给出分项和总分，用省略第二人称的教师点评讲清对错和优先修改项。"

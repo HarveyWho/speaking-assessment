@@ -21,3 +21,21 @@ jobs:
         run: python -m compileall -q scripts tests
       - name: Run offline behavioral tests
         run: python -m unittest discover -s tests -p 'test*.py' -v
+  homework:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skills
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - name: Check annotations and render both examples
+        run: |
+          python calculation-marking/scripts/test_annotate_pages.py
+          python calculation-marking/scripts/annotate_pages.py examples/calculation-plan.json 'out/Calculation Marked.pdf'
+          python writing-assessment/scripts/render_feedback.py examples/writing-feedback.json 'out/Writing Marked.pdf'
+          test -s 'out/Calculation Marked.pdf'
+          test -s 'out/Writing Marked.pdf'

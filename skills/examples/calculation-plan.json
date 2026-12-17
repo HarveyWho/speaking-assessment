@@ -1,0 +1,15 @@
+{
+  "title": "Calculation Marked",
+  "pages": [
+    {
+      "image": "calculation-page.png",
+      "marks": [
+        {"type": "tick", "x": 650, "y": 258, "size": 27},
+        {"type": "cross", "x": 650, "y": 520, "size": 27},
+        {"type": "circle", "x": 334, "y": 523, "width": 91, "height": 48},
+        {"type": "text", "x": 312, "y": 586, "text": "Use a common denominator.", "font_size": 21},
+        {"type": "math", "x": 129, "y": 677, "parts": [["frac", 6, 8], " + ", ["frac", 1, 8], " = ", ["frac", 7, 8]], "font_size": 24}
+      ]
+    }
+  ]
+}

@@ -34,6 +34,7 @@ private/
 Transcript.json
 Transcript.txt
 # Local reports and exports
+/skills/out/
 *.pdf
 *.docx
 *.zip

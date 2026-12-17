@@ -27,7 +27,3 @@
 建议读法：Then ONE MORNING, / a TINY GREEN LEAF pushed through the SOIL.
 
 突出叶子出现的画面，不在 tiny green leaf 中间断开。按标记重读整句话。
-
-## 下次录像的小目标
-
-让复数词尾清楚，意群内部连贯，故事转折处的关键词更突出。
