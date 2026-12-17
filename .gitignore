@@ -33,6 +33,7 @@ private/
 *Status.json
 Transcript.json
 Transcript.txt
+Azure Transcript.txt
 # Local reports and exports
 /skills/out/
 *.pdf

@@ -31,3 +31,46 @@
 | 输出已存在 | 选择新路径或空目录，避免重做云请求及覆盖证据 |
 
 连续识别保留每段原始 JSON 和时间偏移。不会简单均分成全篇成绩。Azure 单独续跑不更新原有 Run Status，使用者需核对新结果并另存教学证据记录。
+
+## 无参考稿转录
+
+有逐句批改需要且取得 Azure 上传授权时，先提取音轨，使用无参考稿模式保存识别结果。使用仓库外的新目录或空目录。已有对应 WAV 时可以直接从第二条命令开始。
+
+```bash
+python scripts/prepare-media.py "/path/to/Speech.mp4" --out "/path/to/Speech Review"
+python scripts/assess.py azure "/path/to/Speech Review/Speech Audio.wav" --out "/path/to/Speech Review/Azure Assessment.json" --allow-cloud
+```
+
+已有结果 JSON 时，从 `records` 提取带时间的原始识别文字。以下示例使用 macOS/Linux shell。Windows 可将代码保存为临时 `.py` 文件，再用虚拟环境的 Python 运行并传入相同的输出目录。
+
+```bash
+python - "/path/to/Speech Review" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+folder = Path(sys.argv[1])
+result = json.loads((folder / 'Azure Assessment.json').read_text(encoding='utf-8'))
+if result['reference_source'] != 'unscripted':
+    raise SystemExit('Use the Azure result collected without a reference script.')
+
+lines = []
+for record in result['records']:
+    text = (record['text'] or '').strip()
+    if text:
+        start = record['offset_seconds']
+        end = start + record['duration_seconds']
+        lines.append(f'[{start:.2f} - {end:.2f}] {text}')
+
+if not lines:
+    raise SystemExit('No recognized text was returned.')
+with (folder / 'Azure Transcript.txt').open('x', encoding='utf-8') as transcript:
+    transcript.write('\n'.join(lines) + '\n')
+PYTHON
+```
+
+复核结果状态、时间覆盖和关键用词。返回部分结果时，保存有内容的片段并记录缺口。核对稿另存，仍听不清的词句标为 `...?`。取得参考文本的云端传输授权后，可以用同一音轨另外做对稿评测，把输出写入 `Azure Reference Assessment.json`。
+
+```bash
+python scripts/assess.py azure "/path/to/Speech Review/Speech Audio.wav" --out "/path/to/Speech Review/Azure Reference Assessment.json" --reference "/path/to/Script.txt" --allow-cloud
+```

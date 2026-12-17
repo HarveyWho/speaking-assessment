@@ -101,6 +101,8 @@ python scripts/assess.py run "/path/to/Speech.mp4" --out "/path/to/Cloud Review"
 python scripts/assess.py azure "/path/to/Speech Review/Speech Audio.wav" --out "/path/to/Speech Review/Azure Assessment.json" --reference "/path/to/Script.txt" --allow-cloud
 ```
 
+逐句批改需要 Azure 原始识别文字时，先用 [无参考稿转录流程](references/runtime.md#无参考稿转录) 保存带时间的文字。需要对稿时另跑带参考稿的评测，使用另一个输出文件。
+
 多音轨使用 `run --audio-stream 1` 等零起始音轨索引，并核实其中确实是学生声音。原视频应另行保留；提取不等于备份原文件。
 
 ### 4. 复核证据并写反馈
@@ -111,6 +113,7 @@ python scripts/assess.py azure "/path/to/Speech Review/Speech Audio.wav" --out "
 | `Speech Audio.wav` | 完整选定音轨的 PCM 音频 |
 | `Transcript.json` / `Transcript.txt` | 本地转写与时间信息 |
 | `Azure Assessment.json` | 实际调用后的原始服务结果和分段分数 |
+| `Azure Transcript.txt` | 从无参考稿服务结果提取的带时间原始识别文字 |
 | `Run Status.json` | 流程状态，含未接通或部分结果说明 |
 
 检查识别片段是否覆盖学生发言、原稿是否对齐、关键错词是否可靠，再按 [量表](references/rubric.md) 和 [SKILL.md](SKILL.md) 组织教学反馈。`service_results_received` / `evidence_ready_for_review` 仅表示获得待复核证据，不代表全段已评或报告已完成。不要用分段分数的简单平均冒充官方整篇成绩。
