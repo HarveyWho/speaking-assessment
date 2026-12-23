@@ -14,7 +14,7 @@
 
 这是一套课堂反馈工作流，不是官方考试评分器。命令行脚本采集证据，AI/教师复核后再编写报告；脚本本身不会自动生成教学总分或 PDF。
 
-计算题和英语作文的技能也可分别安装。下载路径、用法和可运行的示例见 [作业批改 Skills](skills/README.md)。
+需要制作英语听力时，可单独安装 [VoiceStudio](skills/voicestudio/README.md)，生成自然对话和多语速 MP3。计算题与英语作文批改见 [教学 Skills](skills/README.md)。
 
 ## 给朋友的 AI 的安装指令
 

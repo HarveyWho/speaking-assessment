@@ -2,6 +2,7 @@
 
 This repository distributes workflow instructions, source code, and fictional examples. It does not include student recordings, real assessment results, credentials, model weights, or the author's private reference PDF.
 
+- `skills/voicestudio` includes three synthetic reference voices and their fictional lines. Its local working directory can contain dry takes, transcripts, source paths and QA reports. Keep personal work outside the checkout.
 - `prepare-media.py` reads the selected source, runs local FFmpeg, and writes a WAV plus a manifest. The manifest contains source paths and metadata. Preserve the original separately.
 - `assess.py run` transcribes locally by default. Installing packages and downloading a missing Whisper model require network access, but the transcription step does not send the recording to Azure.
 - Azure is called only with `--allow-cloud`, after the user authorizes the corresponding assessment. It sends the selected extracted audio and any supplied reference text to Microsoft's service using the user's Speech resource. This flag is an explicit operator choice, not a replacement for permission from the recording's owner/guardian where needed.

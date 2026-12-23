@@ -1,0 +1,10 @@
+# Generated work files can include local paths, private text and QA details.
+* work/
+* QA.json
+takes/
+.render-*/
+
+# Only these three synthetic, non-student references belong in this package.
+!/assets/voices/casual.wav
+!/assets/voices/host.wav
+!/assets/voices/storyteller.wav

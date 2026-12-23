@@ -1,0 +1,30 @@
+{
+  "title": "The Last Train",
+  "speeds": [
+    1.2,
+    1.3
+  ],
+  "strength": 1.27,
+  "turns": [
+    {
+      "voice": "host",
+      "text": "Did you have to run to catch the last train?",
+      "seconds": 4.95,
+      "focus": [
+        "run",
+        "last",
+        "train"
+      ],
+      "gap": 0.36
+    },
+    {
+      "voice": "casual",
+      "text": "We did! We got to the station with just two minutes to spare.",
+      "seconds": 6.4,
+      "focus": [
+        "two",
+        "minutes"
+      ]
+    }
+  ]
+}

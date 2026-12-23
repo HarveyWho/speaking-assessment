@@ -1,0 +1,4 @@
+interface:
+  display_name: "VoiceStudio"
+  short_description: "用 VoiceStudio 制作自然英语对话、弱读连读与多语速听力 MP3"
+  default_prompt: "请用 $voicestudio 把这段英文对话做成自然的双人听力，保留原文和问答语气，输出 1.2 倍和 1.3 倍 MP3。"
